@@ -8,7 +8,7 @@ import cvRoutes from './routes/cvRoutes.js';
 import analysisRoutes from './routes/analysisRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
-export function createApp() {
+export function createApp({ beforeRoutes } = {}) {
   const app = express();
 
   app.use(helmet());
@@ -21,6 +21,10 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   if (env.nodeEnv !== 'test') {
     app.use(morgan('dev'));
+  }
+
+  if (beforeRoutes) {
+    app.use(beforeRoutes);
   }
 
   app.get('/api/health', (_req, res) => {

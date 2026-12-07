@@ -264,3 +264,17 @@ test('Express API enforces authentication and returns health status', async () =
     assert.equal(res.status, 401, `Expected 401 for unauthenticated ${route.path}`);
   }
 });
+
+test('createApp runs its optional middleware before API routes', async () => {
+  let middlewareRan = false;
+  const app = createApp({
+    beforeRoutes: (_req, _res, next) => {
+      middlewareRan = true;
+      next();
+    },
+  });
+
+  const healthRes = await invokeApp(app, 'GET', '/api/health');
+  assert.equal(healthRes.status, 200);
+  assert.equal(middlewareRan, true);
+});
