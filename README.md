@@ -110,6 +110,14 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
+## Deployment
+
+For a production deployment of the frontend, API, and NLP service on Render
+with MongoDB Atlas, follow [the deployment guide](docs/DEPLOYMENT.md). The
+repository includes a `render.yaml` Blueprint to configure the services.
+
+---
+
 ## Running Tests & Linting
 
 ```bash

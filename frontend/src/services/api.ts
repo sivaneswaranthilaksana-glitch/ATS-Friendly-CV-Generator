@@ -1,4 +1,9 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const configuredApiBase = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '');
+const API_BASE = configuredApiBase
+  ? configuredApiBase.endsWith('/api')
+    ? configuredApiBase
+    : `${configuredApiBase}/api`
+  : '/api';
 
 const TOKEN_STORAGE_KEY = 'ats_cv_token';
 
