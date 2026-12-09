@@ -9,6 +9,7 @@ import {
   Save,
   SearchCheck,
   ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import { api, ApiError } from '../services/api';
 import { useToast } from '../context/ToastContext';
@@ -19,8 +20,9 @@ import { CvBuilderForm } from '../components/cv/CvBuilderForm';
 import { CvPreview } from '../components/cv/CvPreview';
 import { AtsCheckerPanel } from '../components/cv/AtsCheckerPanel';
 import { JobMatchPanel } from '../components/cv/JobMatchPanel';
+import { AiSuggestionsPanel } from '../components/cv/AiSuggestionsPanel';
 
-type WorkspaceTab = 'build' | 'preview' | 'ats' | 'job';
+type WorkspaceTab = 'build' | 'preview' | 'ats' | 'job' | 'ai';
 
 function validateCv(cv: CvData): Record<string, string> {
   const errors: Record<string, string> = {};
@@ -272,9 +274,10 @@ export function WorkspacePage() {
             >
               {(
                 [
-                  { id: 'build', label: 'Build', icon: FileText },
-                  { id: 'ats', label: 'ATS check', icon: ShieldCheck },
-                  { id: 'job', label: 'Job match', icon: SearchCheck },
+                  { id: 'build', label: 'Edit CV', icon: FileText },
+                  { id: 'ats', label: 'ATS Check', icon: ShieldCheck },
+                  { id: 'job', label: 'Job Match', icon: SearchCheck },
+                  { id: 'ai', label: 'AI Suggestions', icon: Sparkles },
                 ] as const
               ).map(({ id: tabId, label, icon: Icon }) => {
                 const active = desktopTab === tabId;
@@ -287,7 +290,7 @@ export function WorkspacePage() {
                     onClick={() => setActiveTab(tabId)}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[9px] px-3.5 py-2 text-xs font-medium transition-colors ${
                       active
-                        ? 'bg-[#EDEDFC] text-[#4F46E6] dark:bg-[#1E1F3B] dark:text-[#A5B4FC]'
+                        ? 'bg-[#EFEEFF] text-[#5145E5] dark:bg-[#1E1F3B] dark:text-[#A5B4FC]'
                         : 'text-[#667085] hover:text-[#171A1F] dark:text-[#9CA3AF] dark:hover:text-[#F3F4F6]'
                     }`}
                   >
@@ -318,6 +321,7 @@ export function WorkspacePage() {
                 />
               )}
               {activeTab === 'job' && <JobMatchPanel cv={cv} />}
+              {activeTab === 'ai' && <AiSuggestionsPanel cv={cv} onChange={handleCvChange} />}
             </div>
 
             <div className="hidden lg:block">
@@ -338,6 +342,7 @@ export function WorkspacePage() {
                 />
               )}
               {desktopTab === 'job' && <JobMatchPanel cv={cv} />}
+              {desktopTab === 'ai' && <AiSuggestionsPanel cv={cv} onChange={handleCvChange} />}
             </div>
           </div>
 
@@ -345,7 +350,7 @@ export function WorkspacePage() {
           <aside className="hidden lg:sticky lg:top-18 lg:block">
             <div className="mb-2 flex items-center justify-between px-1">
               <span className="text-xs font-medium text-[#667085] dark:text-[#9CA3AF]">
-                Live single-column ATS preview
+                Live CV preview
               </span>
               <span className="text-[11px] text-[#667085] dark:text-[#9CA3AF]">
                 Updates as you type
@@ -361,14 +366,15 @@ export function WorkspacePage() {
       {/* Mobile Bottom Navigation Bar matching Figma (Build | Preview | ATS check | Job match) */}
       <nav
         aria-label="Mobile CV workspace navigation"
-        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-4 border-t border-[#E3E6EC] bg-white lg:hidden dark:border-[#2A2F3D] dark:bg-[#181B23]"
+        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#E3E6EC] bg-white lg:hidden dark:border-[#2A2F3D] dark:bg-[#181B23]"
       >
         {(
           [
-            { id: 'build', label: 'Build', icon: FileText },
+            { id: 'build', label: 'Edit CV', icon: FileText },
             { id: 'preview', label: 'Preview', icon: Eye },
-            { id: 'ats', label: 'ATS check', icon: ShieldCheck },
-            { id: 'job', label: 'Job match', icon: SearchCheck },
+            { id: 'ats', label: 'ATS', icon: ShieldCheck },
+            { id: 'job', label: 'Match', icon: SearchCheck },
+            { id: 'ai', label: 'AI', icon: Sparkles },
           ] as const
         ).map(({ id: tabId, label, icon: Icon }) => {
           const active = activeTab === tabId;
@@ -379,7 +385,7 @@ export function WorkspacePage() {
               onClick={() => setActiveTab(tabId)}
               className={`flex cursor-pointer flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-medium transition-colors ${
                 active
-                  ? 'text-[#4F46E6] dark:text-[#A5B4FC]'
+                  ? 'text-[#5145E5] dark:text-[#A5B4FC]'
                   : 'text-[#667085] dark:text-[#9CA3AF]'
               }`}
             >

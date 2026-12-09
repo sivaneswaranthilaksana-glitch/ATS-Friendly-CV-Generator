@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Iterable
-
-from sklearn.feature_extraction.text import TfidfVectorizer
 
 from .synonyms import CANONICAL_SYNONYMS, KNOWN_ICT_TERMS, STOPWORDS
 
@@ -39,9 +38,14 @@ def clean_text(raw_text: str) -> str:
 
 def normalize_token(token: str) -> str:
     """Normalise a token or phrase to its canonical ICT form."""
-    t = token.strip().lower().strip(".,-/")
+    # Check aliases before trimming punctuation: leading-dot terms such as .NET
+    # are meaningful technology names and must not be reduced to "net".
+    t = token.strip().lower()
     if not t:
         return ""
+    if t in CANONICAL_SYNONYMS:
+        return CANONICAL_SYNONYMS[t]
+    t = t.strip(",-/")
     if t in CANONICAL_SYNONYMS:
         return CANONICAL_SYNONYMS[t]
     if _lemmatizer is not None and len(t) > 3 and t.isalpha():
@@ -100,7 +104,9 @@ def extract_job_keywords(job_description: str, max_keywords: int = 25) -> list[s
     selected: list[str] = list(canonical_hits)
     seen: set[str] = set(selected)
 
-    # Supplement with high-signal TF-IDF terms from the job ad if fewer than max_keywords
+    # Supplement with repeated, meaningful terms from the job ad. TF-IDF fitted
+    # to a single document gives every term the same IDF, so it cannot rank
+    # relevance here; frequency plus first-occurrence order is deterministic.
     cleaned = clean_text(job_description)
     tokens = [
         normalize_token(t)
@@ -109,24 +115,20 @@ def extract_job_keywords(job_description: str, max_keywords: int = 25) -> list[s
     filtered_tokens = [
         t for t in tokens if t and t not in STOPWORDS and len(t) >= 3 and not t.isdigit()
     ]
-
-    if filtered_tokens and len(selected) < max_keywords:
-        try:
-            doc = " ".join(filtered_tokens)
-            vectorizer = TfidfVectorizer(ngram_range=(1, 1), token_pattern=r"(?u)\b\w[\w+#.-]*\b")
-            matrix = vectorizer.fit_transform([doc])
-            names = vectorizer.get_feature_names_out()
-            scores = matrix.toarray()[0]
-            ranked = sorted(zip(names, scores), key=lambda x: x[1], reverse=True)
-            for term, _score in ranked:
-                norm = normalize_token(term)
-                if norm and norm not in seen and norm not in STOPWORDS and len(norm) >= 3:
-                    seen.add(norm)
-                    selected.append(norm)
-                if len(selected) >= max_keywords:
-                    break
-        except ValueError:
-            pass
+    counts = Counter(filtered_tokens)
+    first_seen = {}
+    for index, term in enumerate(filtered_tokens):
+        first_seen.setdefault(term, index)
+    ranked_terms = sorted(
+        counts,
+        key=lambda term: (-counts[term], first_seen[term]),
+    )
+    for term in ranked_terms:
+        if term not in seen:
+            seen.add(term)
+            selected.append(term)
+        if len(selected) >= max_keywords:
+            break
 
     return selected[:max_keywords]
 

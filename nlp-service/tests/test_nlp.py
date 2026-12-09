@@ -19,6 +19,17 @@ class NlpEngineTests(unittest.TestCase):
         self.assertEqual(normalize_token("NodeJS"), "node")
         self.assertEqual(normalize_token("REST APIs"), "api")
         self.assertEqual(normalize_token("CI/CD"), "cicd")
+        self.assertEqual(normalize_token(".NET"), "dotnet")
+        self.assertEqual(normalize_token("ASP.NET"), "dotnet")
+
+    def test_job_keyword_supplement_uses_repeated_terms_not_single_document_tfidf(self):
+        from app.nlp_engine import extract_job_keywords
+
+        keywords = extract_job_keywords(
+            "Python Python Python Docker Docker communication teamwork internship requirements"
+        )
+        self.assertEqual(keywords[:2], ["python", "docker"])
+        self.assertNotIn("internship", keywords)
 
     def test_keyword_matching_formula_and_missing_terms(self):
         cv_text = "Final-year ICT undergraduate skilled in React.js, Node.js, MongoDB, Python, and Git."

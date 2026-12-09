@@ -45,7 +45,7 @@ SE-project/
 │   │   ├── services/       # ATS checker, AI service, NLP client, PDF & DOCX exporters
 │   │   └── utils/          # Zod schemas & error helpers
 │   └── tests/              # Automated Node test suite
-├── nlp-service/            # Python FastAPI + NLTK + scikit-learn
+├── nlp-service/            # Python FastAPI + NLTK
 │   ├── app/                # NLP engine & ICT synonym dictionary
 │   ├── tests/              # Python unittest suite
 │   └── main.py
@@ -64,6 +64,38 @@ SE-project/
 - An **LLM API Key** (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY`) for AI wording suggestions
 
 ---
+
+## Windows PowerShell Quick Start
+
+Open the extracted project folder in VS Code. Configure the root `.env` from `.env.example`, then open three separate terminals. Run these commands from the project root (use `npm.cmd` in PowerShell if `npm` is blocked by execution policy):
+
+**Terminal 1 — NLP service**
+
+```powershell
+cd nlp-service
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+**Terminal 2 — Backend**
+
+```powershell
+cd backend
+npm.cmd install
+npm.cmd run dev
+```
+
+**Terminal 3 — Frontend**
+
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+Open `http://localhost:5173`. MongoDB must be running locally or `MONGODB_URI` must point to a MongoDB Atlas database. AI suggestions additionally require a supported provider API key configured in the backend `.env`.
 
 ## Installation & Setup
 

@@ -67,48 +67,47 @@ export function AuthPage() {
       {/* Mobile top header matching Figma mobile sign-in screen */}
       <header className="flex items-center justify-between border-b border-[#E3E6EC] bg-white px-4 py-3 dark:border-[#2A2F3D] dark:bg-[#181B23] lg:hidden">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#4F46E6] text-xs font-bold text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#5145E5] text-xs font-bold text-white">
             CV
           </span>
-          <span className="text-sm font-semibold">ATS CV Generator</span>
+          <span className="text-sm font-semibold">CVReady</span>
         </div>
         <ThemeToggle compact />
       </header>
 
       {/* Left Indigo Hero Panel (Desktop) matching Figma */}
-      <section className="hidden flex-col justify-center bg-[#4F46E6] px-12 py-16 text-white lg:flex xl:px-20">
+      <section className="hidden flex-col justify-center bg-[#5145E5] px-12 py-16 text-white lg:flex xl:px-20">
         <div className="mx-auto w-full max-w-md space-y-6">
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-white/15 text-xs font-bold tracking-tight text-white ring-1 ring-white/25">
               CV
             </span>
             <span className="text-sm font-semibold tracking-tight text-white/95">
-              ATS CV Generator
+              CVReady
             </span>
           </div>
 
           <div className="space-y-4">
             <h1 className="text-[36px] leading-[1.15] font-bold tracking-tight text-white">
-              Build an ATS-friendly CV in minutes
+              A CV that applicant tracking systems can actually read.
             </h1>
-            <p className="text-base leading-relaxed text-[#D9DBFF]">
-              Single-column template, rule-based ATS checks, job keyword matching and AI wording
-              suggestions based only on what you write.
+            <p className="text-base leading-relaxed text-[#DCD9FF]">
+              Create a clear, professional CV for internships and entry-level roles. Check ATS readiness, match job keywords and improve your wording.
             </p>
           </div>
 
-          <ul className="space-y-3 pt-2 text-sm text-[#EDEDFC]">
+          <ul className="space-y-3 pt-2 text-sm text-[#EFEEFF]">
             <li className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D9DBFF]" />
-              Clear explanations for every ATS warning
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DCD9FF]" />
+              Single-column, ATS-friendly template
             </li>
             <li className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D9DBFF]" />
-              Matched and missing job keywords
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DCD9FF]" />
+              Transparent ATS readiness checks
             </li>
             <li className="flex items-center gap-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D9DBFF]" />
-              You review and accept every AI suggestion
+              <span className="h-1.5 w-1.5 rounded-full bg-[#DCD9FF]" />
+              AI wording help — only from your facts
             </li>
           </ul>
         </div>
@@ -127,8 +126,8 @@ export function AuthPage() {
             </h2>
             <p className="text-sm text-[#667085] dark:text-[#9CA3AF]">
               {mode === 'login'
-                ? 'Sign in to open your saved CVs.'
-                : 'Create an account to save, analyse, and export your CVs.'}
+                ? 'Sign in to continue building your CV.'
+                : 'Start with a free account — your CVs are saved privately.'}
             </p>
           </div>
 
@@ -183,7 +182,7 @@ export function AuthPage() {
             <button
               type="button"
               onClick={toggleMode}
-              className="cursor-pointer text-xs font-medium text-[#4F46E6] hover:underline dark:text-[#A5B4FC]"
+              className="cursor-pointer text-xs font-medium text-[#5145E5] hover:underline dark:text-[#A5B4FC]"
             >
               {mode === 'login'
                 ? 'New here? Create an account'

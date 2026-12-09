@@ -8,6 +8,8 @@ import {
   Plus,
   Search,
   Trash2,
+  ShieldCheck,
+  Target,
 } from 'lucide-react';
 import { api, ApiError } from '../services/api';
 import { useAuth } from '../context/AuthContext';
@@ -129,7 +131,7 @@ export function DashboardPage() {
               Welcome{user?.fullName ? `, ${user.fullName.split(' ')[0]}` : ''}
             </h1>
             <p className="mt-1 text-sm text-[#667085] dark:text-[#9CA3AF]">
-              Manage your ATS-friendly CVs, check readiness rules, and tailor keywords to job ads.
+              Create, tailor and check CVs for internships and entry-level roles.
             </p>
           </div>
           <Button
@@ -137,8 +139,14 @@ export function DashboardPage() {
             icon={<Plus className="h-4 w-4" />}
             size="md"
           >
-            Create new CV
+            New CV
           </Button>
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <Card className="flex items-center gap-3 !p-4"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFEEFF] text-[#5145E5] dark:bg-[#1E1F3B] dark:text-[#A5B4FC]"><FileText className="h-5 w-5" /></div><div><p className="text-xs text-[#667085] dark:text-[#9CA3AF]">Saved CVs</p><p className="text-xl font-semibold">{cvs.length}</p></div></Card>
+          <Card className="flex items-center gap-3 !p-4"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E6F6F0] text-[#12805C] dark:bg-[#102D24] dark:text-[#6EE7B7]"><ShieldCheck className="h-5 w-5" /></div><div><p className="text-xs text-[#667085] dark:text-[#9CA3AF]">Best ATS score</p><p className="text-xl font-semibold">{cvs.length ? `${Math.max(0, ...cvs.map(item => item.lastAtsScore || 0))}%` : '—'}</p></div></Card>
+          <Card className="flex items-center gap-3 !p-4"><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F1F0FF] text-[#5145E5] dark:bg-[#1E1F3B] dark:text-[#A5B4FC]"><Target className="h-5 w-5" /></div><div><p className="text-xs text-[#667085] dark:text-[#9CA3AF]">Last job match</p><p className="text-sm font-semibold text-[#667085] dark:text-[#9CA3AF]">Not checked</p></div></Card>
         </div>
 
         {/* Search bar when user has CVs */}
@@ -152,7 +160,7 @@ export function DashboardPage() {
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search saved CVs by title or skill..."
                 aria-label="Search saved CVs"
-                className="w-full rounded-[10px] border border-[#E3E6EC] bg-white py-2 pr-3 pl-9 text-sm text-[#171A1F] placeholder-[#667085]/70 focus:border-[#4F46E6] focus:outline-none focus:ring-2 focus:ring-[#4F46E6]/20 dark:border-[#2A2F3D] dark:bg-[#181B23] dark:text-[#F3F4F6] dark:placeholder-[#9CA3AF]/60"
+                className="w-full rounded-[10px] border border-[#E3E6EC] bg-white py-2 pr-3 pl-9 text-sm text-[#171A1F] placeholder-[#667085]/70 focus:border-[#5145E5] focus:outline-none focus:ring-2 focus:ring-[#5145E5]/20 dark:border-[#2A2F3D] dark:bg-[#181B23] dark:text-[#F3F4F6] dark:placeholder-[#9CA3AF]/60"
               />
             </div>
             <span className="text-xs text-[#667085] dark:text-[#9CA3AF]">
@@ -174,11 +182,11 @@ export function DashboardPage() {
           </div>
         ) : cvs.length === 0 ? (
           <Card className="mt-8 flex flex-col items-center justify-center py-14 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EDEDFC] text-[#4F46E6] dark:bg-[#1E1F3B] dark:text-[#A5B4FC]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EFEEFF] text-[#5145E5] dark:bg-[#1E1F3B] dark:text-[#A5B4FC]">
               <FileText className="h-6 w-6" />
             </div>
             <h2 className="mt-4 text-base font-semibold text-[#171A1F] dark:text-[#F3F4F6]">
-              No saved CVs yet
+              Create your first CV
             </h2>
             <p className="mt-1 max-w-md text-sm text-[#667085] dark:text-[#9CA3AF]">
               Create your first single-column ATS-friendly CV tailored for ICT internships or
@@ -189,7 +197,7 @@ export function DashboardPage() {
               onClick={() => navigate('/cvs/new')}
               icon={<Plus className="h-4 w-4" />}
             >
-              Build your first CV
+              Create a new CV
             </Button>
           </Card>
         ) : filteredCvs.length === 0 ? (
@@ -208,7 +216,7 @@ export function DashboardPage() {
                     <div className="flex items-start justify-between gap-2">
                       <Link
                         to={`/cvs/${cv._id}/edit`}
-                        className="text-base font-semibold text-[#171A1F] hover:text-[#4F46E6] dark:text-[#F3F4F6] dark:hover:text-[#A5B4FC]"
+                        className="text-base font-semibold text-[#171A1F] hover:text-[#5145E5] dark:text-[#F3F4F6] dark:hover:text-[#A5B4FC]"
                       >
                         {cv.title || 'Untitled CV'}
                       </Link>
